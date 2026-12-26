@@ -77,9 +77,6 @@ public class policeOfficerController : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f;
-        isTimeFrozen = false;
-
         player = GameObject.FindGameObjectWithTag("Player");
         if (player == null)
         {
@@ -220,13 +217,8 @@ public class policeOfficerController : MonoBehaviour
         if (distanceToPlayer < playerTouchDistance)
         {
             Debug.Log("PLAYER TOUCHED by " + gameObject.name + "! Time Freezing.");
-            if (lawEnforcementManager.timePassed > PlayerPrefs.GetFloat("Highscore"))
-            {
-                PlayerPrefs.SetFloat("Highscore", lawEnforcementManager.timePassed);
-            }
-            Time.timeScale = 0.01f;
             isTimeFrozen = true;
-            Invoke("restartGame", 0.04f);
+            Run.Caught(lawEnforcementManager.timePassed);
 
             if (agent != null && agent.isOnNavMesh)
             {
@@ -234,12 +226,6 @@ public class policeOfficerController : MonoBehaviour
                 agent.velocity = Vector3.zero;
             }
         }
-    }
-
-    void restartGame()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
     }
 
 
@@ -586,7 +572,6 @@ public class policeOfficerController : MonoBehaviour
 
     public static void ResetTime()
     {
-        Time.timeScale = 1f;
         isTimeFrozen = false;
     }
 

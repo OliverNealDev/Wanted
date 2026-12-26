@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NavMeshPlus.Components;
 using UnityEngine;
+using System.Collections;
 
 public class proceduralMap : MonoBehaviour
 {
@@ -10,25 +11,18 @@ public class proceduralMap : MonoBehaviour
     [SerializeField] private GameObject bushPrefab;
     private List<GameObject> bushObjects = new List<GameObject>();
     
-    private bool treesBaked = false;
     private Vector2 position;
     
-    void Update()
+    // The whole forest before the first picture, not a tree a frame while someone's already running through it.
+    IEnumerator Start()
     {
-        if (treeObjects.Count < 250)
-        {
-            GenerateTree();
-        }
-        else if (treesBaked == false)
-        {
-            treesBaked = true;
-            autoBake.instance.Bake();
-        }
-        
-        if (bushObjects.Count < 30)
-        {
-            GenerateBush();
-        }
+        for (int i = 0; i < 20000 && treeObjects.Count < 250; i++) GenerateTree();
+        for (int i = 0; i < 2000 && bushObjects.Count < 30; i++) GenerateBush();
+        yield return null;
+        autoBake.instance.Bake();
+        yield return null;
+        yield return null;
+        Web.Ready();
     }
 
     void GenerateTree()

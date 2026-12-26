@@ -201,7 +201,7 @@ public class musicManager : MonoBehaviour
     {
         if (clip == null) return 0f;
         float baseVolume = GetBaseVolumeForClip(clip);
-        float globalMusicVolume = PlayerPrefs.GetFloat(MUSIC_VOLUME_KEY, 1.0f);
+        float globalMusicVolume = volumeAssigner.Music;
         return baseVolume * globalMusicVolume;
     }
 

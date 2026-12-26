@@ -96,7 +96,7 @@ public class cherryController : MonoBehaviour
 
         // --- Interaction Logic ---
         // This part remains unchanged as it's not directly related to the light activation bug.
-        if (Input.GetKeyDown(KeyCode.E) && isInteractablePromptActive)
+        if (isInteractablePromptActive && (Controls.Interact || Controls.EatsByItself))
         {
             if (player != null)
             {
@@ -151,7 +151,8 @@ public class cherryController : MonoBehaviour
             Vector3 worldOffset = new Vector3(0f, 7f, 0f); 
             Vector3 targetPromptWorldPosition = transform.position + worldOffset;
 
-            if (cherryInteractablePrompt != null && worldCanvas != null)
+            if (Web.Touch) { }   // fingers have no E to press: cherries are eaten when there's room for them
+            else if (cherryInteractablePrompt != null && worldCanvas != null)
             {
                 GameObject newCherryInteractablePrompt = Instantiate(cherryInteractablePrompt, worldCanvas.transform);
                 newCherryInteractablePrompt.transform.position = targetPromptWorldPosition;

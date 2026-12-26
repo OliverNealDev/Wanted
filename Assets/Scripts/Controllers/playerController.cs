@@ -54,11 +54,7 @@ public class playerController : MonoBehaviour
     {
         meleeCooldownTimer += Time.deltaTime;
         
-        _movementInput = Vector2.zero;
-        if (Input.GetKey(KeyCode.W)) _movementInput.y += 1;
-        if (Input.GetKey(KeyCode.S)) _movementInput.y -= 1;
-        if (Input.GetKey(KeyCode.A)) _movementInput.x -= 1;
-        if (Input.GetKey(KeyCode.D)) _movementInput.x += 1;
+        _movementInput = Controls.Move;
 
         if (_movementInput.magnitude > 1)
         {
@@ -66,7 +62,7 @@ public class playerController : MonoBehaviour
         }
 
         bool isMoving = _movementInput.magnitude > 0;
-        bool isHoldingSprintKey = Input.GetKey(KeyCode.LeftShift);
+        bool isHoldingSprintKey = Controls.Sprint;
         bool hasStaminaToSprint = _currentStamina > 0;
         bool isActuallySprintingThisFrame = false;
 
@@ -125,7 +121,7 @@ public class playerController : MonoBehaviour
         
         wasEffectivelySprintingLastFrame = isEffectivelySprintingForAudio;
 
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Controls.Interact)
         {
             bool isUnderBerryBush = false;
             GameObject bushFound = null;
@@ -155,6 +151,9 @@ public class playerController : MonoBehaviour
             }
         }
     }
+
+    /// How much of the stamina is left, 0 to 1.
+    public float Stamina => _currentStamina / maxStamina;
 
     void PlayFootstepSound()
     {

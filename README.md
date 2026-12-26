@@ -1,5 +1,7 @@
 # Wanted
 
+> This branch is the version that plays on [oliverneal.dev/wanted.html](https://oliverneal.dev/wanted.html), by keys or by touch. The game as released on itch.io is on `main`.
+
 Hide from a police force that keeps growing, for as long as you can.
 
 **[Play in your browser](https://olivernealdev.itch.io/wanted)** · [Read more on my site](https://oliverneal.dev/wanted.html)

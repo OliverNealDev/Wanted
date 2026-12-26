@@ -7,6 +7,7 @@ using Slider = UnityEngine.UI.Slider;
 public class lawEnforcementManager : MonoBehaviour
 {
     [SerializeField] private GameObject policeCarPrefab;
+    public GameObject CarPrefab => policeCarPrefab;
     [SerializeField] private Vector2 policeCarSpawnPoint;
     
     [SerializeField] private GameObject policeHelicopterPrefab;
@@ -27,6 +28,7 @@ public class lawEnforcementManager : MonoBehaviour
     public float RadarCooldown = 0f;
 
     private GameObject player;
+    private float nextAlert;
     
     void Start()
     {
@@ -65,6 +67,9 @@ public class lawEnforcementManager : MonoBehaviour
         {
             detectionPercentage = 1f;
             detectionSlider.value = detectionPercentage;
+            // Five times a second is as good as every physics step for every officer who can see you, and far less work.
+            if (Time.time < nextAlert) return;
+            nextAlert = Time.time + .2f;
             AlertSpottedTransform(new Vector2(player.transform.position.x, player.transform.position.y));
         }
         else

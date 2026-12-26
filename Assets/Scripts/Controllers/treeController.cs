@@ -31,10 +31,10 @@ public class treeController : MonoBehaviour
         float randomScale = UnityEngine.Random.Range(0.8f, 1.2f);
         transform.localScale = new Vector3(randomScale, randomScale, 1);
 
-        Color initialTopColor = treeTopRenderer.material.color;
-        treeTopRenderer.material.color = new Color(initialTopColor.r, initialTopColor.g, initialTopColor.b, 1f);
-        Color initialStumpColor = treeStumpRenderer.material.color;
-        treeStumpRenderer.material.color = new Color(initialStumpColor.r, initialStumpColor.g, initialStumpColor.b, 1f);
+        Color initialTopColor = treeTopRenderer.color;
+        treeTopRenderer.color = new Color(initialTopColor.r, initialTopColor.g, initialTopColor.b, 1f);
+        Color initialStumpColor = treeStumpRenderer.color;
+        treeStumpRenderer.color = new Color(initialStumpColor.r, initialStumpColor.g, initialStumpColor.b, 1f);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -71,8 +71,8 @@ public class treeController : MonoBehaviour
 
     private IEnumerator FadeOpacity(float targetAlpha)
     {
-        Color currentTopColor = treeTopRenderer.material.color;
-        Color currentStumpColor = treeStumpRenderer.material.color;
+        Color currentTopColor = treeTopRenderer.color;
+        Color currentStumpColor = treeStumpRenderer.color;
         float startTopAlpha = currentTopColor.a;
         float startStumpAlpha = currentStumpColor.a;
         float elapsedTime = 0f;
@@ -82,13 +82,13 @@ public class treeController : MonoBehaviour
             elapsedTime += Time.deltaTime;
             float newTopAlpha = Mathf.Lerp(startTopAlpha, targetAlpha, elapsedTime / fadeDuration);
             float newStumpAlpha = Mathf.Lerp(startStumpAlpha, targetAlpha, elapsedTime / fadeDuration);
-            treeTopRenderer.material.color = new Color(currentTopColor.r, currentTopColor.g, currentTopColor.b, newTopAlpha);
-            treeStumpRenderer.material.color = new Color(currentStumpColor.r, currentStumpColor.g, currentStumpColor.b, newStumpAlpha);
+            treeTopRenderer.color = new Color(currentTopColor.r, currentTopColor.g, currentTopColor.b, newTopAlpha);
+            treeStumpRenderer.color = new Color(currentStumpColor.r, currentStumpColor.g, currentStumpColor.b, newStumpAlpha);
             yield return null;
         }
 
-        treeTopRenderer.material.color = new Color(currentTopColor.r, currentTopColor.g, currentTopColor.b, targetAlpha);
-        treeStumpRenderer.material.color = new Color(currentStumpColor.r, currentStumpColor.g, currentStumpColor.b, targetAlpha);
+        treeTopRenderer.color = new Color(currentTopColor.r, currentTopColor.g, currentTopColor.b, targetAlpha);
+        treeStumpRenderer.color = new Color(currentStumpColor.r, currentStumpColor.g, currentStumpColor.b, targetAlpha);
         activeFadeCoroutine = null;
     }
 }

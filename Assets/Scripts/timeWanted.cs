@@ -4,7 +4,7 @@ using TMPro;
 public class TimeWanted : MonoBehaviour
 {
     public TextMeshProUGUI timerText;
-    private float elapsedTime = 0f;
+    private float elapsedTime = 0f, shown = -1f;
 
     void Start()
     {
@@ -27,6 +27,8 @@ public class TimeWanted : MonoBehaviour
     {
         float minutes = Mathf.FloorToInt(timeToDisplay / 60);
         float seconds = Mathf.FloorToInt(timeToDisplay % 60);
+        if (seconds == shown) return;   // text is only laid out again when it changes
+        shown = seconds;
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 }

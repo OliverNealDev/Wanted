@@ -21,8 +21,8 @@ public class bushController : MonoBehaviour
    void Start()
    {
       SR = GetComponent<SpriteRenderer>();
-      Color initialColor = SR.material.color;
-      SR.material.color = new Color(initialColor.r, initialColor.g, initialColor.b, 1f);
+      Color initialColor = SR.color;
+      SR.color = new Color(initialColor.r, initialColor.g, initialColor.b, 1f);
 
       if (UnityEngine.Random.value < berryImmediateSpawnChance)
       {
@@ -52,8 +52,8 @@ public class bushController : MonoBehaviour
         {
              isBerryBush = false;
              SR.sprite = emptyBushSprite;
-             Color currentColor = SR.material.color;
-             SR.material.color = new Color(currentColor.r, currentColor.g, currentColor.b, 1f);
+             Color currentColor = SR.color;
+             SR.color = new Color(currentColor.r, currentColor.g, currentColor.b, 1f);
              
              CancelInvoke("growBerries");
              Invoke("growBerries", UnityEngine.Random.Range(minBerrySpawnTime, maxBerrySpawnTime));
@@ -90,7 +90,7 @@ public class bushController : MonoBehaviour
 
     private IEnumerator FadeOpacity(float targetAlpha)
     {
-        Color currentColor = SR.material.color;
+        Color currentColor = SR.color;
         float startAlpha = currentColor.a;
         float elapsedTime = 0f;
 
@@ -98,11 +98,11 @@ public class bushController : MonoBehaviour
         {
             elapsedTime += Time.deltaTime;
             float newAlpha = Mathf.Lerp(startAlpha, targetAlpha, elapsedTime / fadeDuration);
-            SR.material.color = new Color(currentColor.r, currentColor.g, currentColor.b, newAlpha);
+            SR.color = new Color(currentColor.r, currentColor.g, currentColor.b, newAlpha);
             yield return null;
         }
 
-        SR.material.color = new Color(currentColor.r, currentColor.g, currentColor.b, targetAlpha);
+        SR.color = new Color(currentColor.r, currentColor.g, currentColor.b, targetAlpha);
         activeFadeCoroutine = null;
     }
 }

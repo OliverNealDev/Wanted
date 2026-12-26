@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Rendering.Universal;
 
 public class policeCarController : MonoBehaviour
@@ -139,11 +141,23 @@ public class policeCarController : MonoBehaviour
             //transform.rotation = Quaternion.Euler(0f, 0f, initialY > 0 ? 90f : -90f);
 
             currentState = CarState.Parked;
-            if (autoBake.instance != null)
-            {
-                autoBake.instance.Bake();
-            }
+            StartCoroutine(BlockPaths());
         }
+    }
+
+    /// The parked car cuts its own shape out of the map officers walk on. Building the whole map again for each car
+    /// stopped the game for half a second on a phone.
+    IEnumerator BlockPaths()
+    {
+        var block = gameObject.AddComponent<NavMeshObstacle>();
+        block.shape = NavMeshObstacleShape.Box;
+        block.size = new Vector3(4, 2, 4);
+        block.carving = true;
+        block.carveOnlyStationary = false;
+        yield return new WaitForSeconds(1);
+        if (!NavMesh.SamplePosition(transform.position, out _, .5f, NavMesh.AllAreas)) yield break;
+        Debug.LogError("A parked car didn't cut itself out of the map, so the map is built again");
+        if (autoBake.instance != null) autoBake.instance.Bake();
     }
 
     void HandleParkedState()
