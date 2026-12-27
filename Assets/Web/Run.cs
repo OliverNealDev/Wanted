@@ -49,7 +49,7 @@ public class Run : MonoBehaviour
     /// The page's Play again button.
     [UnityEngine.Scripting.Preserve] public void Again() { if (over) SceneManager.LoadScene("MainScene"); }
 
-    Camera cam; CanvasScaler scaler; RectTransform timer, seen, stamina; int w, h; bool touch; float size = 10; Vector4 inset;
+    Camera cam; CanvasScaler scaler; RectTransform timer, seen, stamina; int w, h; bool touch; float size = 10; Vector4 inset; float settle;
 
     void Start()
     {
@@ -112,6 +112,7 @@ public class Run : MonoBehaviour
     {
         if (Web.Waiting && (Controls.Move != Vector2.zero || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))) Web.Go();
         if (Screen.width != w || Screen.height != h || touch != Web.Touch || inset != Web.Inset) Fit();
+        else if (settle > 0) { settle = settle < .001f ? 0 : settle * Mathf.Exp(-Time.unscaledDeltaTime * 11); Fit(); }
         cam.orthographicSize = size * Mathf.Lerp(1, 1.45f, Web.Opening);
         if (timer.gameObject.activeSelf == Web.Waiting) timer.gameObject.SetActive(!Web.Waiting);
         Controls.SprintPad.Fill = Player ? Player.Stamina : 0;
@@ -120,6 +121,7 @@ public class Run : MonoBehaviour
     /// About as much forest on any screen: 20 units by 36 on a computer, 19 by 41 on an upright phone.
     void Fit()
     {
+        if (h == Screen.height && inset.y > Web.Inset.y) settle += (inset.y - Web.Inset.y) / h;   // the strip has gone: the meters follow it up
         w = Screen.width; h = Screen.height; touch = Web.Touch; inset = Web.Inset;
         float shape = (float)w / h;
         size = shape >= 1 ? Mathf.Min(10, 19 / shape) : 9.5f / shape;
@@ -129,7 +131,7 @@ public class Run : MonoBehaviour
         float css = Mathf.Min(w, h) / Web.Px;
         float k = Web.Px * Mathf.Clamp(css / 1080f, .42f, 1.1f);
         scaler.scaleFactor = k;
-        var i = Web.Inset / k;
+        var i = Web.Inset / k; i.y += settle * h / k;
         Place(timer, new Vector2(.5f, 1), new Vector2(0, -i.y));
         if (touch)
         {
