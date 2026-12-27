@@ -78,7 +78,7 @@ public class radarController : MonoBehaviour
         
         radarBit.transform.Rotate(0, 0, radarBitRotationSpeed * Time.deltaTime, Space.Self);
 
-        if (isInteractablePromptActive && (Controls.Interact || Web.Touch))
+        if (Input.GetKeyDown(KeyCode.E) && isInteractablePromptActive)
         {
             if (Player != null)
             {
@@ -125,8 +125,7 @@ public class radarController : MonoBehaviour
             Vector3 worldOffset = new Vector3(0f, 7f, 0f);
             Vector3 targetPromptWorldPosition = transform.position + worldOffset;
 
-            if (Web.Touch) { }
-            else if (radarInteractablePrompt != null && worldCanvas != null)
+            if (radarInteractablePrompt != null && worldCanvas != null)
             {
                 GameObject newRadarInteractablePrompt = Instantiate(radarInteractablePrompt, worldCanvas.transform);
                 newRadarInteractablePrompt.transform.position = targetPromptWorldPosition;

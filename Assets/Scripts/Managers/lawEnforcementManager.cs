@@ -7,7 +7,6 @@ using Slider = UnityEngine.UI.Slider;
 public class lawEnforcementManager : MonoBehaviour
 {
     [SerializeField] private GameObject policeCarPrefab;
-    public GameObject CarPrefab => policeCarPrefab;
     [SerializeField] private Vector2 policeCarSpawnPoint;
     
     [SerializeField] private GameObject policeHelicopterPrefab;
