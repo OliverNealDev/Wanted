@@ -124,7 +124,7 @@ public class Run : MonoBehaviour
         if (h == Screen.height && inset.y > Web.Inset.y) settle += (inset.y - Web.Inset.y) / h;   // the strip has gone: the meters follow it up
         w = Screen.width; h = Screen.height; touch = Web.Touch; inset = Web.Inset;
         float shape = (float)w / h;
-        size = shape >= 1 ? Mathf.Min(10, 19 / shape) : 9.5f / shape;
+        size = shape >= 1 ? Mathf.Min(10, 19 / shape) : 7.8f / shape;   // upright, closer in, or you can hardly find yourself; there's still more to see up and down than on a computer
 
         // Meters are sized to the screen, not to a 1080p window.
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
